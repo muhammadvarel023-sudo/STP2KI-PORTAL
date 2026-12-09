@@ -392,8 +392,25 @@ export function ReportWizard({
 
   return (
     <div className="space-y-6">
-      {/* Stepper Header */}
-      <nav aria-label="Tahapan formulir pengaduan">
+      {/* Stepper Header + Progress Indicator */}
+      <nav aria-label="Tahapan formulir pengaduan" className="space-y-3">
+        <div className="flex items-center justify-between text-xs font-bold text-[#52525B] tabular-nums">
+          <span>Langkah {step} dari 3</span>
+          <span>{Math.round((step / 3) * 100)}%</span>
+        </div>
+        <div
+          role="progressbar"
+          aria-valuenow={step}
+          aria-valuemin={1}
+          aria-valuemax={3}
+          aria-label="Progres pengisian laporan"
+          className="h-2 w-full rounded-full bg-[#E4E4E7] overflow-hidden"
+        >
+          <div
+            className="h-full rounded-full bg-[#991B1B] transition-[width] duration-300 ease-out"
+            style={{ width: `${(step / 3) * 100}%` }}
+          />
+        </div>
         <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {STEP_TITLES.map((label, index) => {
             const stepNum = (index + 1) as 1 | 2 | 3;
@@ -403,7 +420,7 @@ export function ReportWizard({
               <li
                 key={label}
                 aria-current={active ? "step" : undefined}
-                className={`rounded-xl border px-4 py-3 text-sm font-bold flex items-center gap-2.5 ${
+                className={`rounded-xl border px-4 py-3 text-sm font-bold flex items-center gap-2.5 transition-[background-color,border-color,color] duration-200 ease-out ${
                   active
                     ? "bg-[#FDECEA] border-[#991B1B] text-[#7F1D1D]"
                     : completed
@@ -412,7 +429,7 @@ export function ReportWizard({
                 }`}
               >
                 <span
-                  className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs tabular-nums shrink-0 ${
+                  className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs tabular-nums shrink-0 transition-colors duration-200 ${
                     active || completed
                       ? "bg-[#991B1B] text-white"
                       : "bg-[#F4F4F5] text-[#52525B]"
@@ -450,7 +467,10 @@ export function ReportWizard({
 
       {/* Step 1: Isi Laporan */}
       {step === 1 && (
-        <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <section
+          key="step-1"
+          className="animate-step-enter bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+        >
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[#18181B]">
               Langkah 1: Isi Laporan
@@ -583,7 +603,10 @@ export function ReportWizard({
 
       {/* Step 2: Dokumen Pendukung */}
       {step === 2 && (
-        <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <section
+          key="step-2"
+          className="animate-step-enter bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+        >
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[#18181B]">
               Langkah 2: Dokumen Pendukung
@@ -778,8 +801,9 @@ export function ReportWizard({
       {/* Step 3: Tinjau & Kirim */}
       {step === 3 && (
         <form
+          key="step-3"
           onSubmit={handleFinalSubmit}
-          className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+          className="animate-step-enter bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
         >
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[#18181B]">

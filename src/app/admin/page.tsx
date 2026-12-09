@@ -89,7 +89,8 @@ export default async function AdminDashboardPage({
       <nav aria-label="Filter status laporan" className="flex flex-wrap gap-2">
         <Link
           href="/admin"
-          className={`inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold border transition-colors ${
+          aria-current={!activeFilter ? "page" : undefined}
+          className={`inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold border transition-[background-color,border-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2 ${
             !activeFilter
               ? "bg-[#991B1B] border-[#991B1B] text-white"
               : "bg-white border-[#E4E4E7] text-[#18181B] hover:bg-[#F4F4F5]"
@@ -101,7 +102,8 @@ export default async function AdminDashboardPage({
           <Link
             key={status}
             href={`/admin?status=${status}`}
-            className={`inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold border transition-colors ${
+            aria-current={activeFilter === status ? "page" : undefined}
+            className={`inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold border transition-[background-color,border-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2 ${
               activeFilter === status
                 ? "bg-[#991B1B] border-[#991B1B] text-white"
                 : "bg-white border-[#E4E4E7] text-[#18181B] hover:bg-[#F4F4F5]"
@@ -124,48 +126,69 @@ export default async function AdminDashboardPage({
         </section>
       ) : (
         <ul className="space-y-4">
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className="bg-white border border-[#E4E4E7] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div className="min-w-0 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${PROTECTION_BADGE_STYLE[item.protectionLevel]}`}
-                  >
-                    Perlindungan: {PROTECTION_LEVEL_LABELS[item.protectionLevel]}
-                  </span>
-                  <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${STATUS_BADGE_STYLE[item.status]}`}
-                  >
-                    {STATUS_LABELS[item.status]}
-                  </span>
-                  {item.targetInstitution && (
-                    <span className="inline-flex items-center rounded-full bg-[#EFF6FF] text-[#1E40AF] px-2.5 py-0.5 text-xs font-bold">
-                      {INSTITUTION_LABELS[item.targetInstitution]}
+          {items.map((item) => {
+            const priorityBorder =
+              item.protectionLevel === "ancaman"
+                ? "border-l-4 border-l-[#991B1B] bg-[#FDECEA]/25"
+                : item.protectionLevel === "khawatir"
+                  ? "border-l-4 border-l-[#B91C1C]/60"
+                  : "";
+
+            return (
+              <li
+                key={item.id}
+                className={`bg-white border border-[#E4E4E7] ${priorityBorder} rounded-2xl p-5 sm:p-6 shadow-sm hover:border-[#991B1B]/35 hover:shadow-md transition-[border-color,box-shadow] duration-150 ease-out flex flex-col md:flex-row md:items-center justify-between gap-4`}
+              >
+                <div className="min-w-0 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${PROTECTION_BADGE_STYLE[item.protectionLevel]}`}
+                    >
+                      Perlindungan: {PROTECTION_LEVEL_LABELS[item.protectionLevel]}
                     </span>
-                  )}
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${STATUS_BADGE_STYLE[item.status]}`}
+                    >
+                      {STATUS_LABELS[item.status]}
+                    </span>
+                    {item.targetInstitution && (
+                      <span className="inline-flex items-center rounded-full bg-[#EFF6FF] text-[#1E40AF] px-2.5 py-0.5 text-xs font-bold">
+                        {INSTITUTION_LABELS[item.targetInstitution]}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="text-lg font-bold text-[#18181B] break-words leading-snug">
+                    {item.title}
+                  </h2>
+
+                  <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[#52525B] tabular-nums">
+                    <div>
+                      <dt className="sr-only">Instansi dilaporkan</dt>
+                      <dd className="font-bold text-[#18181B]">
+                        {item.agencyReported}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="sr-only">Jenis dugaan</dt>
+                      <dd>{ISSUE_TYPE_LABELS[item.issueType]}</dd>
+                    </div>
+                    <div>
+                      <dt className="sr-only">Waktu masuk</dt>
+                      <dd>Masuk: {formatDateTimeIndonesia(item.createdAt)}</dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <h2 className="text-lg font-bold text-[#18181B] break-words">
-                  {item.title}
-                </h2>
-
-                <p className="text-sm text-[#52525B] tabular-nums">
-                  {item.agencyReported} • {ISSUE_TYPE_LABELS[item.issueType]} •{" "}
-                  Masuk: {formatDateTimeIndonesia(item.createdAt)}
-                </p>
-              </div>
-
-              <Link
-                href={`/admin/laporan/${item.id}`}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold shrink-0 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
-              >
-                Periksa Detail
-              </Link>
-            </li>
-          ))}
+                <Link
+                  href={`/admin/laporan/${item.id}`}
+                  className="w-full md:w-auto inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold shrink-0 active:scale-[0.99] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+                >
+                  Periksa Detail
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

@@ -36,6 +36,7 @@ export function AdminAdvanceForm({
   const [selectedInstitution, setSelectedInstitution] = useState<
     TargetInstitution | ""
   >(suggested[0] ?? "");
+  const [publicNote, setPublicNote] = useState("");
 
   if (!nextStatus) {
     return (
@@ -122,15 +123,20 @@ export function AdminAdvanceForm({
           name="publicNote"
           rows={3}
           maxLength={300}
+          value={publicNote}
+          onChange={(e) => setPublicNote(e.target.value)}
           placeholder="Contoh: Dokumen rujukan telah diperiksa pada verifikasi awal."
-          className="w-full px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
         />
+        <p className="text-xs text-[#52525B] text-right tabular-nums">
+          {publicNote.length}/300
+        </p>
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-60 text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+        className="w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-60 text-white text-sm font-bold active:scale-[0.99] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
       >
         {pending
           ? "Menyimpan..."

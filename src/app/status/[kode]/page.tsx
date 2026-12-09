@@ -129,15 +129,22 @@ export default async function StatusDetailPage({
 
                 <span
                   aria-hidden="true"
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 tabular-nums z-10 ${
-                    isCurrent
-                      ? "bg-[#B91C1C] text-white ring-4 ring-[#FDECEA]"
-                      : reached
-                        ? "bg-[#991B1B] text-white"
-                        : "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]"
-                  }`}
+                  className="relative w-7 h-7 flex items-center justify-center shrink-0 z-10"
                 >
-                  {reached ? "✓" : idx + 1}
+                  {isCurrent && (
+                    <span className="absolute inset-0 rounded-full bg-[#B91C1C]/45 animate-status-pulse" />
+                  )}
+                  <span
+                    className={`relative w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold tabular-nums ${
+                      isCurrent
+                        ? "bg-[#B91C1C] text-white ring-4 ring-[#FDECEA]"
+                        : reached
+                          ? "bg-[#991B1B] text-white"
+                          : "bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]"
+                    }`}
+                  >
+                    {reached ? "✓" : idx + 1}
+                  </span>
                 </span>
 
                 <div className="min-w-0 flex-1 space-y-1 pb-1">

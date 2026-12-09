@@ -10,6 +10,10 @@ interface HelpResourcesPanelProps {
   showQuickExit?: boolean;
 }
 
+function formatInstitutionContact(value: string): string {
+  return value === "TODO_VERIFY" ? "Dalam verifikasi tim" : value;
+}
+
 export function HelpResourcesPanel({
   heading = "Jalur Bantuan & Perlindungan Pelapor",
   intro = "Jika Anda merasa tidak aman atau menghadapi tekanan setelah menyampaikan dugaan kejanggalan, ikuti langkah perlindungan diri berikut dan hubungi lembaga resmi yang relevan.",
@@ -68,7 +72,7 @@ export function HelpResourcesPanel({
             Lembaga yang Relevan
           </h3>
           <p className="text-xs text-[#52525B]">
-            Kontak bertanda <code className="font-bold">TODO_VERIFY</code> menunggu verifikasi resmi dari situs lembaga terkait oleh tim pengelola sebelum digunakan secara nyata.
+            Saluran kontak resmi bertanda &ldquo;Dalam verifikasi tim&rdquo; sedang dilengkapi dan diverifikasi langsung dari situs resmi masing-masing lembaga.
           </p>
         </div>
 
@@ -88,17 +92,17 @@ export function HelpResourcesPanel({
                 </p>
               </div>
 
-              <dl className="pt-2 border-t border-[#F4F4F5] space-y-1 text-xs">
+              <dl className="pt-2 border-t border-[#F4F4F5] space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-[#52525B]">Hotline:</dt>
-                  <dd className="font-bold text-[#7F1D1D] bg-[#FDECEA] px-2 py-0.5 rounded">
-                    {inst.hotline}
+                  <dd className="font-bold text-[#7F1D1D] bg-[#FDECEA] px-2.5 py-0.5 rounded-full">
+                    {formatInstitutionContact(inst.hotline)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-[#52525B]">Situs resmi:</dt>
-                  <dd className="font-bold text-[#7F1D1D] bg-[#FDECEA] px-2 py-0.5 rounded">
-                    {inst.website}
+                  <dd className="font-bold text-[#7F1D1D] bg-[#FDECEA] px-2.5 py-0.5 rounded-full">
+                    {formatInstitutionContact(inst.website)}
                   </dd>
                 </div>
               </dl>
