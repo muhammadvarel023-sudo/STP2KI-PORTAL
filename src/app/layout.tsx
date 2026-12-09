@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${atkinson.variable} ${newsreader.variable}`}>
-      <body className="antialiased min-h-dvh flex flex-col bg-[#F8F7F6] text-[#18181B]">
+      <body className="antialiased min-h-dvh flex flex-col bg-[#F4F2EF] text-[#18181B]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#991B1B] focus:text-white focus:font-bold focus:shadow-lg"

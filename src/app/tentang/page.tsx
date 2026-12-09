@@ -55,7 +55,7 @@ export default function TentangPage() {
           {STAGES.map((item) => (
             <article
               key={item.stage}
-              className="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm space-y-2.5"
+              className="surface-card rounded-2xl p-6 space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-bold text-[#18181B]">
@@ -82,13 +82,13 @@ export default function TentangPage() {
       {/* Pancasila Link */}
       <section
         aria-label="Kaitan dengan Pancasila"
-        className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
+        className="surface-card rounded-2xl p-6 sm:p-8 space-y-5"
       >
         <h2 className="font-display text-2xl font-bold text-[#18181B]">
           Landasan Nilai Pancasila
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-xl bg-[#F8F7F6] border border-[#E4E4E7] p-5 space-y-2">
+          <div className="surface-inset rounded-xl p-5 space-y-2">
             <h3 className="text-base font-bold text-[#991B1B]">
               Sila ke-2: Kemanusiaan yang Adil dan Beradab
             </h3>
@@ -96,7 +96,7 @@ export default function TentangPage() {
               Portal ini menjunjung praduga tak bersalah dengan memakai bahasa netral (&ldquo;dugaan kejanggalan&rdquo;), menolak penghakiman sosial tanpa proses hukum, serta melindungi keselamatan pelapor dari ancaman atau pembalasan.
             </p>
           </div>
-          <div className="rounded-xl bg-[#F8F7F6] border border-[#E4E4E7] p-5 space-y-2">
+          <div className="surface-inset rounded-xl p-5 space-y-2">
             <h3 className="text-base font-bold text-[#991B1B]">
               Sila ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia
             </h3>

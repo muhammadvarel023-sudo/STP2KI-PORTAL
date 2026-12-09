@@ -292,7 +292,7 @@ export function ReportWizard({
       <div className="space-y-8">
         <section
           aria-live="polite"
-          className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-10 shadow-sm space-y-6"
+          className="surface-card rounded-2xl p-6 sm:p-10 space-y-6"
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-[#ECFDF5] text-[#065F46] px-3.5 py-1.5 text-sm font-bold">
             <svg
@@ -320,7 +320,7 @@ export function ReportWizard({
             </p>
           </div>
 
-          <div className="rounded-2xl border-2 border-[#991B1B] bg-[#F8F7F6] p-5 sm:p-6 space-y-4">
+          <div className="surface-inset rounded-2xl border-2 border-[#991B1B]/60 p-5 sm:p-6 space-y-4">
             <p className="text-xs font-bold text-[#52525B]">Kode Lacak Privat</p>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-[#991B1B] select-all break-all">
@@ -365,13 +365,13 @@ export function ReportWizard({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/status/${submittedResult.code}`}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+              className="btn-tactile-primary inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
             >
               Lihat Status Laporan
             </Link>
             <Link
               href="/transparansi"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#71717A] bg-white hover:bg-[#F4F4F5] text-sm font-bold text-[#18181B] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+              className="btn-tactile-secondary inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
             >
               Kembali ke Transparansi
             </Link>
@@ -469,7 +469,7 @@ export function ReportWizard({
       {step === 1 && (
         <section
           key="step-1"
-          className="animate-step-enter bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+          className="animate-step-enter surface-card rounded-2xl p-6 sm:p-8 space-y-6"
         >
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[#18181B]">
@@ -496,7 +496,7 @@ export function ReportWizard({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Contoh: Ketidaksesuaian spesifikasi pengadaan komputer"
                 aria-invalid={Boolean(errors.title)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
               />
               <div className="flex justify-between text-xs text-[#52525B]">
                 <span className="text-[#B91C1C]">{errors.title ?? ""}</span>
@@ -519,7 +519,7 @@ export function ReportWizard({
                 onChange={(e) => setAgencyReported(e.target.value)}
                 placeholder="Contoh: Dinas Pendidikan Kota Harapan"
                 aria-invalid={Boolean(errors.agencyReported)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
               />
               {errors.agencyReported && (
                 <p className="text-xs text-[#B91C1C]">{errors.agencyReported}</p>
@@ -534,10 +534,10 @@ export function ReportWizard({
                 {(Object.keys(ISSUE_TYPE_LABELS) as IssueType[]).map((key) => (
                   <label
                     key={key}
-                    className={`flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-xl border cursor-pointer transition-colors duration-150 ${
+                    className={`flex items-center gap-3 min-h-[44px] px-4 py-3 rounded-xl border cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-out ${
                       issueType === key
-                        ? "bg-[#FDECEA] border-[#991B1B] text-[#7F1D1D]"
-                        : "bg-white border-[#E4E4E7] text-[#18181B] hover:bg-[#F8F7F6]"
+                        ? "bg-[#FDECEA]/75 border-[#991B1B] text-[#7F1D1D] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_-2px_rgba(153,27,27,0.18)]"
+                        : "surface-inset text-[#18181B] hover:bg-white hover:border-[#991B1B]/40"
                     }`}
                   >
                     <input
@@ -578,7 +578,7 @@ export function ReportWizard({
                 onChange={(e) => setNarrative(e.target.value)}
                 placeholder="Jelaskan bagian anggaran, selisih harga, atau kejanggalan prosedur yang Anda amati (20–1000 karakter)..."
                 aria-invalid={Boolean(errors.narrative)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] leading-relaxed transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
               />
               <div className="flex justify-between text-xs text-[#52525B]">
                 <span className="text-[#B91C1C]">{errors.narrative ?? ""}</span>
@@ -593,7 +593,7 @@ export function ReportWizard({
             <button
               type="button"
               onClick={handleNextFromStep1}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+              className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
             >
               Lanjut ke Dokumen Pendukung
             </button>
@@ -605,7 +605,7 @@ export function ReportWizard({
       {step === 2 && (
         <section
           key="step-2"
-          className="animate-step-enter bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+          className="animate-step-enter surface-card rounded-2xl p-6 sm:p-8 space-y-6"
         >
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[#18181B]">
@@ -642,7 +642,7 @@ export function ReportWizard({
                 {selectedDocs.map((doc) => (
                   <li
                     key={doc.id}
-                    className="rounded-xl border border-[#991B1B]/30 bg-[#F8F7F6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="surface-inset rounded-xl border border-[#991B1B]/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -688,7 +688,7 @@ export function ReportWizard({
 
           {/* Document Picker */}
           {(showPicker || selectedDocs.length === 0) && (
-            <div className="rounded-xl border border-[#E4E4E7] bg-[#F8F7F6] p-4 sm:p-5 space-y-4">
+            <div className="surface-inset rounded-xl p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold text-[#18181B]">
                   {replacingDocId
@@ -779,18 +779,18 @@ export function ReportWizard({
             </div>
           )}
 
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#71717A] bg-white hover:bg-[#F4F4F5] text-sm font-bold text-[#18181B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+              className="btn-tactile-secondary w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
             >
               Kembali ke Langkah 1
             </button>
             <button
               type="button"
               onClick={handleNextFromStep2}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+              className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
             >
               Lanjut ke Tinjau &amp; Kirim
             </button>
@@ -803,7 +803,7 @@ export function ReportWizard({
         <form
           key="step-3"
           onSubmit={handleFinalSubmit}
-          className="animate-step-enter bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+          className="animate-step-enter surface-card rounded-2xl p-6 sm:p-8 space-y-6"
         >
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[#18181B]">
@@ -815,7 +815,7 @@ export function ReportWizard({
           </div>
 
           {/* Summary Card */}
-          <div className="rounded-xl border border-[#E4E4E7] bg-[#F8F7F6] p-5 space-y-4">
+          <div className="surface-inset rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#991B1B]">
                 Ringkasan Laporan
@@ -900,7 +900,7 @@ export function ReportWizard({
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder="Boleh dikosongkan"
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
             />
           </div>
 
@@ -920,7 +920,13 @@ export function ReportWizard({
 
           {/* Protection & Fact Checkboxes */}
           <div className="space-y-3 pt-1">
-            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-[#E4E4E7] bg-[#F8F7F6] cursor-pointer">
+            <label
+              className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-out ${
+                feelsUnsafe
+                  ? "bg-[#FDECEA]/75 border-[#991B1B] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_-2px_rgba(153,27,27,0.18)]"
+                  : "surface-inset hover:bg-white hover:border-[#991B1B]/40"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={feelsUnsafe}
@@ -932,7 +938,13 @@ export function ReportWizard({
               </span>
             </label>
 
-            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-[#991B1B]/30 bg-white cursor-pointer">
+            <label
+              className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-[background-color,border-color,box-shadow] duration-150 ease-out ${
+                factConfirmed
+                  ? "bg-[#FDECEA]/75 border-[#991B1B] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_-2px_rgba(153,27,27,0.18)]"
+                  : "surface-inset border-[#991B1B]/30 hover:bg-white"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={factConfirmed}
@@ -946,18 +958,18 @@ export function ReportWizard({
             </label>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#71717A] bg-white hover:bg-[#F4F4F5] text-sm font-bold text-[#18181B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+              className="btn-tactile-secondary w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
             >
               Kembali ke Langkah 2
             </button>
             <button
               type="submit"
               disabled={submitting || !dbConfigured}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-60 text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+              className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg text-sm font-bold disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
             >
               {submitting ? "Mengirim Laporan..." : "Kirim Laporan"}
             </button>

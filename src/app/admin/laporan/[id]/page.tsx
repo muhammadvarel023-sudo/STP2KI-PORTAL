@@ -86,7 +86,7 @@ export default async function AdminReportDetailPage({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Main Report Details (Read-Only) */}
-      <section className="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 min-w-0">
+      <section className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 space-y-6 min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${
@@ -120,7 +120,7 @@ export default async function AdminReportDetailPage({
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E4E4E7]">
-          <div className="rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">
               Instansi yang Dilaporkan
             </dt>
@@ -128,13 +128,13 @@ export default async function AdminReportDetailPage({
               {report.agencyReported}
             </dd>
           </div>
-          <div className="rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">Jenis Dugaan</dt>
             <dd className="text-sm font-bold text-[#18181B]">
               {ISSUE_TYPE_LABELS[report.issueType]}
             </dd>
           </div>
-          <div className="sm:col-span-2 rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="sm:col-span-2 surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">
               Kronologi / Alasan (Hanya Baca)
             </dt>
@@ -142,7 +142,7 @@ export default async function AdminReportDetailPage({
               {report.narrative}
             </dd>
           </div>
-          <div className="sm:col-span-2 rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="sm:col-span-2 surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">
               Kontak Pelapor (Opsional, Tidak Pernah Publik)
             </dt>
@@ -161,7 +161,7 @@ export default async function AdminReportDetailPage({
             {report.documents.map((doc) => (
               <li
                 key={doc.id}
-                className="rounded-xl border border-[#E4E4E7] bg-[#F8F7F6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="surface-inset rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-sm font-bold text-[#18181B]">{doc.title}</p>
@@ -184,7 +184,7 @@ export default async function AdminReportDetailPage({
 
       <div className="lg:col-span-5 space-y-6 min-w-0">
       {/* Advance Status Section */}
-      <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm space-y-5">
+      <section className="surface-card rounded-2xl p-6 space-y-5">
         <div className="space-y-1">
           <h2 className="font-display text-xl font-bold text-[#18181B]">
             Pembaruan Status Penanganan
@@ -203,7 +203,7 @@ export default async function AdminReportDetailPage({
       </section>
 
       {/* Event History */}
-      <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm space-y-4">
+      <section className="surface-card rounded-2xl p-6 space-y-4">
         <h2 className="text-base font-bold text-[#18181B]">
           Riwayat Linimasa Status
         </h2>
@@ -211,7 +211,7 @@ export default async function AdminReportDetailPage({
           {report.events.map((ev) => (
             <li
               key={ev.id}
-              className="rounded-xl border border-[#E4E4E7] bg-[#F8F7F6] p-4 space-y-1"
+              className="surface-inset rounded-xl p-4 space-y-1"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#991B1B]">

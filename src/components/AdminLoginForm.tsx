@@ -36,14 +36,14 @@ export function AdminLoginForm() {
           required
           autoComplete="current-password"
           placeholder="Masukkan password admin"
-          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-60 text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+        className="btn-tactile-primary w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
       >
         {pending ? "Memverifikasi..." : "Masuk ke Dashboard Admin"}
       </button>

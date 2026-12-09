@@ -22,7 +22,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E4E4E7]">
+    <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-[#18181B]/10 shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="h-16 flex items-center justify-between gap-4">
           <Link
@@ -78,7 +78,7 @@ export function SiteHeader() {
             <Link
               href="/bantuan"
               aria-current={isActive("/bantuan") ? "page" : undefined}
-              className="ml-2 min-h-[44px] px-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold whitespace-nowrap bg-[#991B1B] text-white hover:bg-[#7F1D1D] active:scale-[0.99] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+              className="btn-tactile-primary ml-2 min-h-[44px] px-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
             >
               <svg
                 className="w-4 h-4 shrink-0"
@@ -168,7 +168,7 @@ export function SiteHeader() {
               href="/bantuan"
               onClick={() => setMobileOpen(false)}
               aria-current={isActive("/bantuan") ? "page" : undefined}
-              className="mt-1 min-h-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-lg text-base font-bold bg-[#991B1B] text-white hover:bg-[#7F1D1D] active:scale-[0.99] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+              className="btn-tactile-primary mt-1 min-h-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-lg text-base font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
             >
               <span>Butuh Bantuan?</span>
             </Link>

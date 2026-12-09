@@ -53,7 +53,7 @@ export default async function StatusDetailPage({
   if (!data) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
-        <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
           <div className="space-y-2">
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#18181B]">
               Laporan tidak ditemukan
@@ -108,7 +108,7 @@ export default async function StatusDetailPage({
       {/* Vertical 4-Stage Timeline */}
       <section
         aria-label="Linimasa 4 tahap status laporan"
-        className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm"
+        className="surface-card rounded-2xl p-6 sm:p-8"
       >
         <ol className="space-y-6">
           {STATUS_ORDER.map((stage, idx) => {
@@ -168,7 +168,7 @@ export default async function StatusDetailPage({
                   </p>
 
                   {event?.publicNote && (
-                    <div className="mt-2 rounded-lg bg-[#F8F7F6] border border-[#E4E4E7] px-3.5 py-2.5 text-sm text-[#18181B]">
+                    <div className="surface-inset mt-2 rounded-lg px-3.5 py-2.5 text-sm text-[#18181B]">
                       <span className="font-bold text-[#991B1B]">
                         Catatan publik:{" "}
                       </span>

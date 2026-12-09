@@ -13,10 +13,11 @@
   --color-accent-soft: #FDECEA;
   --color-accent-soft-foreground: #7F1D1D;
 
-  /* Surfaces & Text */
-  --color-background: #F8F7F6;
+  /* Surfaces & Text (3-Tier Hierarchy) */
+  --color-background: #F4F2EF;
   --color-foreground: #18181B;
   --color-card: #FFFFFF;
+  --color-inset: #FAF8F6;
   --color-card-foreground: #18181B;
   --color-muted: #F4F4F5;
   --color-muted-foreground: #52525B;

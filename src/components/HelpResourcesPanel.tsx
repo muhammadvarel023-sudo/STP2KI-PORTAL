@@ -22,7 +22,7 @@ export function HelpResourcesPanel({
   return (
     <section
       aria-label="Informasi bantuan dan perlindungan pelapor"
-      className="bg-white border border-[#E4E4E7] border-l-4 border-l-[#991B1B] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+      className="surface-card border-l-4 border-l-[#991B1B] rounded-2xl p-6 sm:p-8 space-y-6"
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-2 max-w-2xl">
@@ -49,7 +49,7 @@ export function HelpResourcesPanel({
           {SELF_PROTECTION_STEPS.map((item) => (
             <li
               key={item.step}
-              className="rounded-xl border border-[#E4E4E7] bg-[#F8F7F6] p-4 flex items-start gap-3"
+              className="surface-inset rounded-xl p-4 flex items-start gap-3"
             >
               <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#991B1B] text-white text-sm font-bold shrink-0 tabular-nums">
                 {item.step}
@@ -80,7 +80,7 @@ export function HelpResourcesPanel({
           {HELP_INSTITUTIONS.map((inst) => (
             <article
               key={inst.id}
-              className="rounded-xl border border-[#E4E4E7] bg-white p-4 space-y-2.5 flex flex-col justify-between"
+              className="surface-inset rounded-xl p-4 space-y-2.5 flex flex-col justify-between"
             >
               <div className="space-y-1.5">
                 <h4 className="text-sm font-bold text-[#18181B] leading-snug">

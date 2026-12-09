@@ -26,17 +26,17 @@ export default function StatusPage() {
         </p>
       </header>
 
-      <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <section className="surface-card rounded-2xl p-6 sm:p-8">
         <StatusLookupForm />
       </section>
 
-      <section className="bg-[#F8F7F6] border border-[#E4E4E7] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="surface-inset rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-sm text-[#52525B]">
           Belum membuat laporan? Anda dapat menelusuri dokumen anggaran terlebih dahulu.
         </p>
         <Link
           href="/transparansi"
-          className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-[#71717A] bg-white hover:bg-[#F4F4F5] text-sm font-bold text-[#18181B] shrink-0"
+          className="btn-tactile-secondary inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
         >
           Buka Transparansi
         </Link>

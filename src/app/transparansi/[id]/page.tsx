@@ -79,7 +79,7 @@ export default async function DocumentDetailPage({
       </nav>
 
       {/* Metadata Card */}
-      <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${CATEGORY_BADGE_STYLES[document.category]}`}
@@ -101,19 +101,19 @@ export default async function DocumentDetailPage({
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#E4E4E7]">
-          <div className="rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">Instansi</dt>
             <dd className="text-sm font-bold text-[#18181B]">
               {document.agency}
             </dd>
           </div>
-          <div className="rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">Tahun Anggaran</dt>
             <dd className="text-sm font-bold text-[#18181B] tabular-nums">
               {document.year}
             </dd>
           </div>
-          <div className="rounded-xl bg-[#F8F7F6] p-4 space-y-1">
+          <div className="surface-inset rounded-xl p-4 space-y-1">
             <dt className="text-xs font-bold text-[#52525B]">Nilai Anggaran</dt>
             <dd className="text-base font-bold text-[#991B1B] tabular-nums">
               {formatRupiah(document.amount_idr)}
@@ -121,10 +121,10 @@ export default async function DocumentDetailPage({
           </div>
         </dl>
 
-        <div className="pt-2 flex flex-wrap items-center gap-3">
+        <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
           <Link
             href={`/pengawasan/lapor?dokumen=${document.id}`}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+            className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
           >
             <svg
               className="w-4 h-4 shrink-0"
@@ -146,7 +146,7 @@ export default async function DocumentDetailPage({
           <a
             href={document.file_url}
             download
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-[#71717A] bg-white hover:bg-[#F4F4F5] text-sm font-bold text-[#18181B] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+            className="btn-tactile-secondary w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
           >
             <svg
               className="w-4 h-4 shrink-0"
@@ -170,7 +170,7 @@ export default async function DocumentDetailPage({
       {/* PDF Preview */}
       <section
         aria-label="Pratinjau dokumen PDF"
-        className="bg-white border border-[#E4E4E7] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4"
+        className="surface-card rounded-2xl p-5 sm:p-6 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-[#18181B]">

@@ -64,7 +64,7 @@ export function AdminAdvanceForm({
         </div>
       )}
 
-      <div className="rounded-xl bg-[#F8F7F6] border border-[#E4E4E7] p-4 space-y-1">
+      <div className="surface-inset rounded-xl p-4 space-y-1">
         <p className="text-xs font-bold text-[#52525B]">
           Tahap Berikutnya (Maju 1 Langkah)
         </p>
@@ -93,7 +93,7 @@ export function AdminAdvanceForm({
             onChange={(e) =>
               setSelectedInstitution(e.target.value as TargetInstitution)
             }
-            className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
+            className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B]"
           >
             <option value="">-- Pilih lembaga tujuan --</option>
             {(Object.keys(INSTITUTION_LABELS) as TargetInstitution[]).map(
@@ -126,7 +126,7 @@ export function AdminAdvanceForm({
           value={publicNote}
           onChange={(e) => setPublicNote(e.target.value)}
           placeholder="Contoh: Dokumen rujukan telah diperiksa pada verifikasi awal."
-          className="w-full px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-white text-base sm:text-sm text-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-[#71717A] bg-[#FAF8F6] focus:bg-white text-base sm:text-sm text-[#18181B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
         />
         <p className="text-xs text-[#52525B] text-right tabular-nums">
           {publicNote.length}/300
@@ -136,7 +136,7 @@ export function AdminAdvanceForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-60 text-white text-sm font-bold active:scale-[0.99] transition-[background-color,transform] duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+        className="btn-tactile-primary w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
       >
         {pending
           ? "Menyimpan..."

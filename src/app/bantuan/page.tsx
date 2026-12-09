@@ -30,7 +30,7 @@ export default function BantuanPage() {
 
       <HelpResourcesPanel showQuickExit={false} />
 
-      <section className="bg-[#F8F7F6] border border-[#E4E4E7] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="surface-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-base font-bold text-[#18181B]">
             Sudah pernah mengirim laporan dan mengalami ancaman?
@@ -42,7 +42,7 @@ export default function BantuanPage() {
 
         <Link
           href="/status"
-          className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-sm font-bold shrink-0 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
+          className="btn-tactile-primary w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-bold shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#991B1B] focus-visible:ring-offset-2"
         >
           Pantau Status Laporan
         </Link>

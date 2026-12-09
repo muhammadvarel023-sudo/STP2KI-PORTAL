@@ -18,7 +18,7 @@ export default async function AdminLoginPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 sm:px-6 py-12 sm:py-20">
-      <section className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <p className="text-sm font-bold text-[#991B1B]">
             Area Verifikator Internal
