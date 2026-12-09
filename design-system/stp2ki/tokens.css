@@ -1,0 +1,62 @@
+/* Design Tokens — STP2KI (Dark Red Civic Theme) */
+/* Synchronized with design-system/stp2ki/tokens.json and MASTER.md */
+
+:root {
+  /* Brand & Accent (Merah Tua) */
+  --color-primary: #991B1B;
+  --color-primary-hover: #7F1D1D;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #27272A;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #B91C1C;
+  --color-on-accent: #FFFFFF;
+  --color-accent-soft: #FDECEA;
+  --color-accent-soft-foreground: #7F1D1D;
+
+  /* Surfaces & Text */
+  --color-background: #F8F7F6;
+  --color-foreground: #18181B;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #18181B;
+  --color-muted: #F4F4F5;
+  --color-muted-foreground: #52525B;
+  --color-border: #E4E4E7;
+  --color-input-border: #71717A;
+
+  /* Semantic & Focus */
+  --color-destructive: #B91C1C;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #991B1B;
+
+  /* Category Badges (soft background + high-contrast text >= 4.5:1) */
+  --color-badge-barang-bg: #EFF6FF;
+  --color-badge-barang-fg: #1E40AF;
+  --color-badge-konstruksi-bg: #FEF3C7;
+  --color-badge-konstruksi-fg: #92400E;
+  --color-badge-jasa-bg: #ECFDF5;
+  --color-badge-jasa-fg: #065F46;
+
+  /* Typography */
+  --font-heading: "Newsreader", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 4px 12px rgba(24, 24, 27, 0.06), 0 1px 3px rgba(24, 24, 27, 0.04);
+  --shadow-lg: 0 10px 24px rgba(24, 24, 27, 0.08), 0 2px 6px rgba(24, 24, 27, 0.04);
+}
